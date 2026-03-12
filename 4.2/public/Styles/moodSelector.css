@@ -1,0 +1,20 @@
+/* moodSelecter.css */
+
+.mood-icons {
+    display: flex;
+    justify-content: space-between;
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.mood-range {
+    width: 100%;
+    margin: 10px 0 6px;
+}
+
+.mood-label {
+    text-align: center;
+    font-weight: 800;
+    opacity: 0.9;
+    margin-bottom: 14px;
+}

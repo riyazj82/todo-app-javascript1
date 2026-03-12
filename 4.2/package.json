@@ -1,0 +1,28 @@
+{
+  "name": "module4",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MetanaWatcher/fullstack-fsd23A-riyaz-jaleel.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/MetanaWatcher/fullstack-fsd23A-riyaz-jaleel/issues"
+  },
+  "homepage": "https://github.com/MetanaWatcher/fullstack-fsd23A-riyaz-jaleel#readme",
+  "dependencies": {
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "express-handlebars": "^8.0.6",
+    "node-fetch": "^3.3.2"
+  }
+}

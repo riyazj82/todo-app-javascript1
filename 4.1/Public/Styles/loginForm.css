@@ -1,0 +1,171 @@
+/* =====================
+   RESET
+===================== */
+* {
+    box-sizing: border-box;
+}
+
+/* =====================
+   OVERLAY (MODAL BACKDROP)
+===================== */
+.overlay {
+    position: fixed;
+    inset: 0;
+    display: none;
+    /* hidden by default */
+    place-items: center;
+    background: rgba(0, 0, 0, 0.65);
+    padding: 24px;
+    z-index: 9999;
+}
+
+/* =====================
+   MODAL CONTAINER
+===================== */
+.modal {
+    width: min(680px, 95vw);
+    padding: 22px;
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(25, 32, 44, 0.92);
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.65);
+}
+
+/* =====================
+   MODAL HEADER
+===================== */
+.modal-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-label {
+    font-size: 16px;
+    font-weight: 800;
+    color: #e9eef8;
+}
+
+.close {
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.05);
+    color: #e9eef8;
+    cursor: pointer;
+}
+
+/* =====================
+   TITLES (LOGIN + PROFILE)
+===================== */
+.modal-title {
+    text-align: center;
+    font-size: 30px;
+    font-weight: 900;
+    color: #e9eef8;
+    margin: 16px 0 6px;
+}
+
+.modal-subtitle {
+    text-align: center;
+    font-size: 14px;
+    color: rgba(154, 166, 189, 0.85);
+    margin-bottom: 18px;
+}
+
+/* =====================
+   FORMS
+===================== */
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* Login form visible by default */
+#loginForm {
+    display: flex;
+}
+
+/* Edit profile form hidden by default */
+#editProfileForm {
+    display: none;
+}
+
+/* =====================
+   INPUTS
+===================== */
+.input {
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    background: rgba(255, 255, 255, 0.04);
+    color: #e9eef8;
+    font-size: 14px;
+}
+
+.input::placeholder {
+    color: rgba(180, 190, 210, 0.55);
+}
+
+.input:focus {
+    border-color: rgba(124, 255, 58, 0.55);
+    outline: none;
+}
+
+/* =====================
+   ERROR TEXT
+===================== */
+.error {
+    font-size: 12px;
+    color: #ff6b6b;
+    display: none;
+}
+
+/* =====================
+   PRIMARY BUTTON
+===================== */
+.btn-primary {
+    padding: 14px;
+    border-radius: 14px;
+    border: none;
+    background: #7cff3a;
+    color: #06240b;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+/* =====================
+   SECONDARY BUTTON (LOGOUT)
+===================== */
+.btn-secondary {
+    padding: 12px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.08);
+    color: #e9eef8;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+/* =====================
+   TOAST
+===================== */
+.toast {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: rgba(25, 32, 44, 0.95);
+    color: #e9eef8;
+    padding: 12px 18px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.toast.show {
+    opacity: 1;
+}

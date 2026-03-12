@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mood Based Todo - Home</title>
+
+    <link rel="stylesheet" href="./Public/Styles/index.css" />
+    <link rel="stylesheet" href="./Public/Styles/loginForm.css" />
+    <!-- Minimal styles for Weather Modal (you can move to index.css) -->
+    <style>
+        .weather-overlay {
+            position: fixed;
+            inset: 0;
+            display: none;
+            place-items: center;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 9999;
+        }
+
+        .weather-modal {
+            width: min(720px, 92vw);
+            border-radius: 18px;
+            padding: 26px 28px;
+            background: #232a36;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+
+        .weather-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+            color: #fff;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .weather-close {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.12);
+            color: #fff;
+            font-size: 18px;
+            line-height: 34px;
+        }
+
+        .weather-body {
+            display: grid;
+            place-items: center;
+            gap: 10px;
+            padding: 10px 0 6px;
+            color: #fff;
+            text-align: center;
+        }
+
+        .weather-icon {
+            font-size: 46px;
+            line-height: 1;
+            color: #7CFF4E;
+        }
+
+        .weather-temp {
+            font-size: 44px;
+            font-weight: 800;
+        }
+
+        .weather-cond {
+            font-size: 20px;
+            opacity: 0.9;
+        }
+
+        .weather-humidity {
+            font-size: 16px;
+            opacity: 0.75;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="page">
+
+        <!-- ================= TOPBAR ================= -->
+        <header class="topbar">
+
+            <!-- LEFT -->
+            <div class="topbar-left">
+                <div class="logo" aria-hidden="true"></div>
+
+                <div class="welcome">
+                    <div class="welcome-title">Welcome</div>
+                    <div class="welcome-sub" id="welcomeUser">Guest.</div>
+                </div>
+            </div>
+
+            <!-- RIGHT -->
+            <div class="topbar-right">
+
+                <a class="mood-pill" href="./Components/moodSelecterForm.html">
+                    <span class="mood-pill-label">Mood:</span>
+                    <span class="mood-pill-emoji">🙂</span>
+                </a>
+
+                <!-- Weather button -->
+                <button class="icon-btn" id="weatherBtn" type="button" aria-label="Weather">☁</button>
+
+                <button class="icon-btn" type="button" aria-label="Notifications">🔔</button>
+
+                <button class="icon-btn" id="profileBtn" type="button">👤</button>
+
+                <button class="icon-btn" id="logoutBtn" type="button" style="display:none;">🚪</button>
+            </div>
+        </header>
+
+        <!-- ================= PROTECTED CONTENT ================= -->
+        <main class="layout" id="protectedArea">
+
+            <section class="panel panel-left">
+
+                <div class="panel-head">
+                    <div class="panel-head-text">
+                        <h1 class="title"><span class="accent">Ready</span> for Today?</h1>
+                        <p class="subtitle">You have tasks planned for today</p>
+                    </div>
+
+                    <div class="panel-head-actions">
+                        <button class="btn btn-ghost" id="addTaskBtn" type="button">
+                            <span class="btn-plus">+</span>
+                            Add Task
+                        </button>
+
+                        <button class="btn btn-green" id="completeAllBtn" type="button">Complete All</button>
+                        <button class="btn btn-green" id="showCompletedBtn" type="button">Show Completed</button>
+                    </div>
+                </div>
+
+                <div class="inner-board">
+                    <div class="tasks" id="tasksContainer"></div>
+
+                    <!-- COMPLETED (hidden by default, toggled by button) -->
+                    <div class="completed-board" id="completedBoard" style="display:none;">
+                        <div class="completed-title">Completed tasks</div>
+                        <div class="tasks" id="completedTasksContainer"></div>
+                    </div>
+                </div>
+
+            </section>
+
+            <aside class="panel panel-right">
+                <div class="right-title">Suggested tasks</div>
+            </aside>
+
+        </main>
+    </div>
+
+    <!-- ================= WEATHER CENTER MODAL ================= -->
+    <div class="weather-overlay" id="weatherOverlay" style="display:none;">
+        <section class="weather-modal" role="dialog" aria-modal="true" aria-label="Current Weather">
+            <div class="weather-top">
+                <div>Current Weather</div>
+                <button class="weather-close" id="weatherCloseBtn" type="button">×</button>
+            </div>
+
+            <div class="weather-body">
+                <div class="weather-icon" id="weatherIcon">☁</div>
+                <div class="weather-temp" id="weatherTemp">--°C</div>
+                <div class="weather-cond" id="weatherCond">--</div>
+                <div class="weather-humidity" id="weatherHumidity">Humidity: --</div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ================= MODAL OVERLAY (LOGIN/PROFILE/TASKS) ================= -->
+    <div class="overlay" id="overlay" style="display:none;">
+        <section class="modal">
+
+            <div class="modal-top">
+                <div class="modal-label" id="modalLabel">Login</div>
+                <button class="close" id="closeBtn" type="button">x</button>
+            </div>
+
+            <h1 class="modal-title" id="loginTitle">Welcome Back!</h1>
+            <p class="modal-subtitle" id="loginSubtitle">Please enter your details to login</p>
+
+            <h1 class="modal-title" id="profileTitle" style="display:none;">Profile Settings</h1>
+            <p class="modal-subtitle" id="profileSubtitle" style="display:none;">Update your details below</p>
+
+            <h1 class="modal-title" id="taskTitle" style="display:none;">Add a new task</h1>
+            <p class="modal-subtitle" id="taskSubtitle" style="display:none;">Fill the details below to create a task
+            </p>
+
+            <h1 class="modal-title" id="editTaskTitle" style="display:none;">Edit Task</h1>
+            <p class="modal-subtitle" id="editTaskSubtitle" style="display:none;">Update your task details below</p>
+
+            <form class="form" id="loginForm" novalidate>
+                <input class="input" id="name" type="text" placeholder="Name" />
+                <p class="error" id="nameError"></p>
+
+                <input class="input" id="email" type="email" placeholder="Email" />
+                <p class="error" id="emailError"></p>
+
+                <input class="input" id="password" type="password" placeholder="Password" />
+                <p class="error" id="passwordError"></p>
+
+                <button class="btn-primary" type="submit">Login</button>
+            </form>
+
+            <form class="form" id="editProfileForm" novalidate style="display:none;">
+                <input class="input" id="editName" type="text" placeholder="Name" />
+                <p class="error" id="editNameError"></p>
+
+                <input class="input" id="editEmail" type="email" placeholder="Email" />
+                <p class="error" id="editEmailError"></p>
+
+                <button class="btn-primary" type="submit">Save Changes</button>
+                <button class="btn-secondary" id="logoutInsideModalBtn" type="button">Logout</button>
+            </form>
+
+            <form class="form" id="taskForm" novalidate style="display:none;">
+                <input class="input" id="taskName" type="text" placeholder="Task name" />
+                <p class="error" id="taskNameError"></p>
+
+                <input class="input" id="taskDuration" type="number" placeholder="Duration (in minutes)" />
+                <p class="error" id="taskDurationError"></p>
+
+                <input class="input" id="taskTime" type="text" placeholder="Time (e.g. 6:30 PM)" />
+                <p class="error" id="taskTimeError"></p>
+
+                <button class="btn-primary" type="submit">Create Task</button>
+                <button class="btn-secondary" id="cancelTaskBtn" type="button">Cancel</button>
+            </form>
+
+            <form class="form" id="editTaskForm" novalidate style="display:none;">
+                <input class="input" id="editTaskName" type="text" placeholder="Task name" />
+                <p class="error" id="editTaskNameError"></p>
+
+                <input class="input" id="editTaskDuration" type="number" placeholder="Duration (in minutes)" />
+                <p class="error" id="editTaskDurationError"></p>
+
+                <input class="input" id="editTaskTime" type="text" placeholder="Time (e.g. 6:30 PM)" />
+                <p class="error" id="editTaskTimeError"></p>
+
+                <button class="btn-primary" type="submit">Save Changes</button>
+                <button class="btn-secondary" id="cancelEditTaskBtn" type="button">Cancel</button>
+            </form>
+
+        </section>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script type="module" src="./Public/Scripts/index.js"></script>
+
+</body>
+
+</html>

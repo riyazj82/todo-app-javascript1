@@ -1,0 +1,22 @@
+<div class="page">
+
+    {{> tasksComponent}}
+    {{> suggestedTaskComponent}}
+
+    <div class="overlay" id="overlay" style="display:none;">
+        <section class="modal">
+
+            <div class="modal-top">
+                <div class="modal-label" id="modalLabel">Login</div>
+                <button id="closeBtn" type="button">x</button>
+            </div>
+
+            {{> loginForm}}
+            {{> taskCreationForm}}
+            {{> moodSelecterForm}}
+
+        </section>
+    </div>
+
+    <div class="toast" id="toast"></div>
+</div>

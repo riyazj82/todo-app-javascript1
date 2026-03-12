@@ -1,0 +1,503 @@
+/* =========================
+   index.css
+   Glass UI (Home page)
+   ========================= */
+
+/* -------- RESET -------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family:
+    system-ui,
+    -apple-system,
+    Segoe UI,
+    Roboto,
+    Arial,
+    sans-serif;
+  color: rgba(255, 255, 255, 0.92);
+  overflow-x: hidden;
+}
+
+/* -------- THEME -------- */
+:root {
+  --bg: #070b0c;
+
+  --glassA: rgba(255, 255, 255, 0.08);
+  --glassB: rgba(255, 255, 255, 0.05);
+  --border: rgba(255, 255, 255, 0.12);
+
+  --text: rgba(255, 255, 255, 0.92);
+  --muted: rgba(255, 255, 255, 0.58);
+
+  --green: #4bff55;
+  --orange: #ffb020;
+
+  --shadow: 0 22px 70px rgba(0, 0, 0, 0.55);
+  --inset: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+  --radius-xl: 26px;
+  --radius-lg: 22px;
+  --radius-md: 18px;
+
+  --blur: 12px;
+}
+
+/* -------- BACKGROUND -------- */
+body {
+  background:
+    radial-gradient(
+      900px 520px at 7% 8%,
+      rgba(72, 255, 90, 0.28),
+      transparent 60%
+    ),
+    radial-gradient(
+      700px 450px at 65% 2%,
+      rgba(0, 0, 0, 0.45),
+      transparent 65%
+    ),
+    radial-gradient(
+      900px 650px at 85% 80%,
+      rgba(0, 0, 0, 0.62),
+      transparent 70%
+    ),
+    var(--bg);
+}
+
+/* -------- PAGE WRAPPER -------- */
+.page {
+  width: min(1450px, 96%);
+  margin: 26px auto 40px;
+}
+
+/* ================= TOPBAR ================= */
+.topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+/* left side */
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 3px solid rgba(75, 255, 85, 0.85);
+  box-shadow: 0 0 0 5px rgba(75, 255, 85, 0.06);
+}
+
+.welcome-title {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.welcome-sub {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* right side */
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* -------- GLASS BASE -------- */
+.mood-pill,
+.icon-btn,
+.panel,
+.inner-board,
+.task,
+.suggest {
+  background: linear-gradient(180deg, var(--glassA), var(--glassB));
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow), var(--inset);
+  backdrop-filter: blur(var(--blur));
+  -webkit-backdrop-filter: blur(var(--blur));
+}
+
+/* right side buttons holder */
+.task-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* delete button hidden by default */
+.task-delete {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 60, 60, 0.18);
+  cursor: pointer;
+
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.95);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+}
+
+/* show delete only when hovering the task card */
+.task:hover .task-delete {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+}
+
+/* optional: nicer hover */
+.task-delete:hover {
+  background: rgba(255, 60, 60, 0.28);
+}
+
+/* -------- MOOD PILL -------- */
+.mood-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.mood-pill-label {
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.mood-pill-emoji {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* -------- ICON BUTTONS -------- */
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  cursor: pointer;
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  user-select: none;
+
+  /* important for consistent button rendering */
+  border: none;
+  background: none;
+}
+
+.icon-btn:active {
+  transform: translateY(1px);
+}
+
+/* ================= MAIN LAYOUT ================= */
+.layout {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  gap: 20px;
+}
+
+/* ================= PANELS ================= */
+.panel {
+  border-radius: var(--radius-xl);
+  padding: 22px;
+}
+
+.panel-left {
+  min-height: 620px;
+}
+
+.panel-right {
+  min-height: 620px;
+}
+
+/* -------- LEFT PANEL HEADER -------- */
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+  margin-bottom: 16px;
+}
+
+.title {
+  margin: 0;
+  font-size: 46px;
+  font-weight: 900;
+  letter-spacing: -0.6px;
+  line-height: 1.05;
+}
+
+.accent {
+  color: var(--green);
+  text-shadow: 0 0 18px rgba(75, 255, 85, 0.14);
+}
+
+.subtitle {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+/* -------- INNER BOARD -------- */
+.inner-board {
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  margin-top: 18px;
+}
+
+/* Tasks grid */
+.tasks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* -------- TASK CARD -------- */
+.task {
+  border-radius: var(--radius-md);
+  padding: 18px;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.task-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.task-name {
+  font-size: 18px;
+  font-weight: 900;
+  margin: 0;
+}
+
+.task-mins {
+  margin-top: 4px;
+  color: rgba(150, 190, 255, 0.85);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.task-time {
+  font-size: 42px;
+  font-weight: 950;
+  letter-spacing: -0.6px;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+/* check ring */
+.check {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid rgba(75, 255, 85, 0.9);
+  box-shadow: 0 0 0 4px rgba(75, 255, 85, 0.08);
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  position: relative;
+  background: transparent;
+    padding: 0;
+    outline: none;
+    cursor: pointer;
+  }
+
+
+.check::after {
+  content: "✓";
+  color: rgba(75, 255, 85, 0.95);
+  font-weight: 900;
+  font-size: 16px;
+  transform: translateY(-1px);
+}
+
+/* ================= RIGHT PANEL ================= */
+.right-title {
+  font-size: 26px;
+  font-weight: 950;
+  margin: 0 0 16px;
+}
+
+/* placeholder styles if you add suggested tasks later */
+.suggestions {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.suggest {
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 16px;
+  min-height: 160px;
+}
+
+/* -------- PROTECTED AREA VISIBILITY -------- */
+#protectedArea[style*="display:none"] {
+  display: none !important;
+}
+
+/* Completed task look */
+.task.task-completed {
+  opacity: 0.65;
+}
+
+.task.task-completed .task-name {
+  text-decoration: line-through;
+}
+
+/* =========================
+   WEATHER MODAL (Center)
+   ========================= */
+
+.weather-overlay {
+  position: fixed;
+  inset: 0;
+  display: none;
+  /* hidden by default */
+  place-items: center;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 9999;
+}
+
+.weather-modal {
+  width: min(760px, 92vw);
+  border-radius: var(--radius-xl);
+  padding: 26px 28px;
+  background: linear-gradient(180deg, var(--glassA), var(--glassB));
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow), var(--inset);
+  backdrop-filter: blur(var(--blur));
+  -webkit-backdrop-filter: blur(var(--blur));
+  position: relative;
+}
+
+.weather-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.weather-title {
+  font-size: 24px;
+  font-weight: 900;
+  margin: 0;
+}
+
+.weather-close {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.88);
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+}
+
+.weather-close:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.weather-body {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 8px 0 6px;
+}
+
+.weather-icon {
+  width: 76px;
+  height: 76px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  color: var(--green);
+  border: 2px solid rgba(75, 255, 85, 0.8);
+  box-shadow: 0 0 0 8px rgba(75, 255, 85, 0.07);
+  font-size: 38px;
+}
+
+.weather-temp {
+  font-size: 54px;
+  font-weight: 950;
+  letter-spacing: -0.6px;
+  margin-top: 6px;
+}
+
+.weather-cond {
+  font-size: 20px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.weather-humidity {
+  font-size: 16px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+/* -------- RESPONSIVE -------- */
+@media (max-width: 1100px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 780px) {
+  .topbar {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .panel-head {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .title {
+    font-size: 38px;
+  }
+}
+
+  

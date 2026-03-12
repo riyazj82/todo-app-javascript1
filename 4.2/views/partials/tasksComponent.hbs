@@ -1,0 +1,27 @@
+<header class="topbar">
+    <div class="topbar-left">
+        <div class="welcome-sub" id="welcomeUser">Guest.</div>
+    </div>
+
+    <div class="topbar-right">
+        <button class="mood-pill" id="moodBtn" type="button">
+            <span>Mood:</span>
+            <span id="moodEmoji">🙂</span>
+        </button>
+
+        <button id="profileBtn">👤</button>
+        <button id="logoutBtn" style="display:none;">🚪</button>
+    </div>
+</header>
+
+<main id="protectedArea" style="display:none;">
+    <button id="addTaskBtn">Add Task</button>
+    <button id="completeAllBtn">Complete All</button>
+
+    <div id="tasksContainer"></div>
+
+    <button id="showCompletedBtn">Show Completed</button>
+    <div id="completedBoard" style="display:none;">
+        <div id="completedTasksContainer"></div>
+    </div>
+</main>

@@ -1,0 +1,139 @@
+/* ========== BASIC RESET ========== */
+* {
+    box-sizing: border-box;
+}
+
+/* ========== PAGE CENTERING (only for viewing component alone) ========== */
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+    background: #0b0e12;
+    color: #e9eef8;
+}
+
+/* ========== SUGGESTED CARD MAIN BOX ========== */
+.suggest-card {
+    width: min(560px, 92vw);
+    padding: 16px;
+    border-radius: 16px;
+
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+/* ========== LEFT SIDE ========== */
+.suggest-left {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.suggest-title {
+    font-size: 16px;
+    font-weight: 900;
+}
+
+.suggest-mins {
+    font-size: 12px;
+    color: rgba(154, 166, 189, 0.9);
+}
+
+.suggest-time {
+    margin-top: 4px;
+    font-size: 18px;
+    font-weight: 900;
+    opacity: 0.95;
+}
+
+.suggest-desc {
+    margin: 8px 0 0;
+    font-size: 13px;
+    line-height: 1.4;
+    color: rgba(233, 238, 248, 0.85);
+    max-width: 360px;
+}
+
+/* ========== RIGHT SIDE ========== */
+.suggest-right {
+    width: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 6px;
+    text-align: right;
+}
+
+/* Badge (emoji circle) */
+.suggest-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+
+    border: 2px solid rgba(243, 162, 26, 0.85);
+    box-shadow: 0 0 0 6px rgba(243, 162, 26, 0.10);
+
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+}
+
+.suggest-based {
+    font-size: 12px;
+    color: rgba(154, 166, 189, 0.9);
+    margin-top: 4px;
+}
+
+.suggest-based-value {
+    font-size: 14px;
+    font-weight: 900;
+}
+
+/* ========== GREEN CHECK CIRCLE ========== */
+.suggest-check {
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    border: 2px solid rgba(124, 255, 58, 0.95);
+    box-shadow: 0 0 0 5px rgba(124, 255, 58, 0.10);
+
+    position: relative;
+    margin-top: 8px;
+}
+
+.suggest-check::after {
+    content: "";
+    position: absolute;
+
+    width: 8px;
+    height: 4px;
+
+    border-left: 2px solid rgba(124, 255, 58, 0.95);
+    border-bottom: 2px solid rgba(124, 255, 58, 0.95);
+
+    transform: rotate(-45deg);
+    left: 6px;
+    top: 8px;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 520px) {
+    .suggest-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .suggest-right {
+        width: 100%;
+        align-items: flex-start;
+        text-align: left;
+    }
+}
